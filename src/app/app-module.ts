@@ -1,13 +1,25 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import {
+  NgModule,
+  provideBrowserGlobalErrorListeners
+} from '@angular/core';
 
-import { FormsModule } from '@angular/forms'; // <-- Para usar ngModel
+import { BrowserModule } from '@angular/platform-browser';
+
+import { FormsModule } from '@angular/forms';
+
 import { AppRoutingModule } from './app-routing-module';
+
 import { App } from './app';
 
-// Importaciones de AngularFire
-import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
-import { getFirestore, provideFirestore } from '@angular/fire/firestore';
+import {
+  provideFirebaseApp,
+  initializeApp
+} from '@angular/fire/app';
+
+import {
+  getFirestore,
+  provideFirestore
+} from '@angular/fire/firestore';
 
 import { environment } from '../environments/environment';
 
@@ -15,17 +27,29 @@ import { environment } from '../environments/environment';
   declarations: [
     App
   ],
+
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule 
+    FormsModule
   ],
+
   providers: [
+
     provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay()),
-    provideFirebaseApp(() => initializeApp(environment.firebase)),
-    provideFirestore(() => getFirestore())
+
+    provideFirebaseApp(() =>
+      initializeApp(environment.firebase)
+    ),
+
+    provideFirestore(() =>
+      getFirestore()
+    )
+
   ],
-  bootstrap: [App]
+
+  bootstrap: [
+    App
+  ]
 })
-export class AppModule { }
+export class AppModule {}

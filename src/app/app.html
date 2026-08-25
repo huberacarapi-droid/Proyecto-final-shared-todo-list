@@ -1,13 +1,20 @@
 <main class="container">
 
+  <!-- ENCABEZADO -->
   <header class="header">
     <h1>Shared Todo List</h1>
 
     <p>
       Organiza y comparte tus tareas en tiempo real.
     </p>
+
+    <div class="task-counter">
+      Total de tareas: <strong>{{ tasks.length }}</strong>
+    </div>
   </header>
 
+
+  <!-- FORMULARIO PARA AGREGAR TAREA -->
   <section class="task-form">
 
     <input
@@ -16,18 +23,20 @@
       (keyup.enter)="addTask()"
       placeholder="Escribe una nueva tarea..."
       aria-label="Nueva tarea"
-    >
+    />
 
     <button
       type="button"
       (click)="addTask()"
       [disabled]="!newTask.trim()"
     >
-      Agregar
+      Agregar tarea
     </button>
 
   </section>
 
+
+  <!-- MENSAJE DE ERROR -->
   @if (errorMessage) {
 
     <div class="error-message">
@@ -36,27 +45,43 @@
 
   }
 
+
+  <!-- CARGANDO -->
   @if (isLoading) {
 
-    <p class="loading">
-      Cargando tareas...
-    </p>
+    <div class="loading">
+      <p>Cargando tareas...</p>
+    </div>
 
-  } @else if (tasks.length === 0) {
+  }
 
-    <div class="empty-state">
+
+  <!-- SIN TAREAS -->
+  @else if (tasks.length === 0) {
+
+    <section class="empty-state">
 
       <h2>No hay tareas</h2>
 
       <p>
-        Agrega la primera tarea para comenzar.
+        Actualmente no tienes tareas registradas.
       </p>
 
-    </div>
+      <p>
+        Agrega una nueva tarea para comenzar.
+      </p>
 
-  } @else {
+    </section>
+
+  }
+
+
+  <!-- LISTA DE TAREAS -->
+  @else {
 
     <section class="task-list">
+
+      <h2>Mis tareas</h2>
 
       @for (task of tasks; track task.id) {
 
@@ -65,21 +90,39 @@
           [class.completed]="task.completed"
         >
 
+          <!-- CHECKBOX -->
           <input
             type="checkbox"
             [checked]="task.completed"
             (change)="toggleTask(task)"
             [attr.aria-label]="'Completar: ' + task.description"
-          >
+          />
 
+
+          <!-- DESCRIPCIÓN -->
           <span class="task-description">
             {{ task.description }}
           </span>
 
+
+          <!-- ESTADO -->
+          <span class="task-status">
+
+            @if (task.completed) {
+              Completada
+            } @else {
+              Pendiente
+            }
+
+          </span>
+
+
+          <!-- ELIMINAR -->
           <button
             type="button"
             class="delete-button"
             (click)="deleteTask(task)"
+            [attr.aria-label]="'Eliminar: ' + task.description"
           >
             Eliminar
           </button>
